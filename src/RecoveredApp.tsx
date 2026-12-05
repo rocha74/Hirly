@@ -31,6 +31,7 @@ import {
 } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
 import { CVUploadView } from './screens/onboarding/CVUploadScreen';
+import { ForgotPasswordScreen } from './screens/auth/ForgotPasswordScreen';
 import { useIncomingJobLink } from './hooks/useIncomingJobLink';
 import {
   hasCurrentConsent,
@@ -229,6 +230,7 @@ export function RecoveredApp() {
     [name, setName] = useState(''),
     [signup, setSignup] = useState(false),
     [accepted, setAccepted] = useState(false);
+  const [recoveringPassword, setRecoveringPassword] = useState(false);
   const [tool, setTool] = useState(''),
     [result, setResult] = useState(''),
     [review, setReview] = useState<Record<string, unknown> | null>(null),
@@ -295,6 +297,7 @@ export function RecoveredApp() {
     setDetail(null);
     setApplyWorkspace(null);
     setPassword('');
+    setRecoveringPassword(false);
     setAccepted(false);
     pendingOwner.current = '';
     if (!uid || !db) return;
@@ -640,6 +643,7 @@ export function RecoveredApp() {
         <ActivityIndicator color={c.signal} accessibilityLabel="Carregando sessão" />
       </SafeAreaView>
     );
+  const passwordResetAuth = auth;
   return (
     <SafeAreaView style={s.page}>
       <View style={s.header}>
@@ -663,7 +667,16 @@ export function RecoveredApp() {
         </View>
       )}
       {busy && <ActivityIndicator color={c.signal} accessibilityLabel="Processando" />}
-      {!user && !demo ? (
+      {!user && !demo && recoveringPassword && passwordResetAuth ? (
+        <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
+          <ForgotPasswordScreen
+            email={email}
+            onEmailChange={setEmail}
+            onRequestReset={(address) => sendPasswordResetEmail(passwordResetAuth, address)}
+            onBack={() => setRecoveringPassword(false)}
+          />
+        </ScrollView>
+      ) : !user && !demo ? (
         <ScrollView contentContainerStyle={s.content}>
           <Text style={s.title}>Seu próximo passo começa aqui.</Text>
           <Text style={s.body}>
@@ -695,18 +708,17 @@ export function RecoveredApp() {
                 label={signup ? 'Já tenho conta' : 'Criar uma conta'}
                 onPress={() => setSignup(!signup)}
               />
-              <Button
-                secondary
-                label="Recuperar senha"
-                onPress={() =>
-                  run(async () => {
-                    if (auth) {
-                      await sendPasswordResetEmail(auth, email.trim());
-                      setError('Se o endereço estiver cadastrado, confira sua caixa de entrada.');
-                    }
-                  })
-                }
-              />
+              {!signup && (
+                <Button
+                  secondary
+                  disabled={busy}
+                  label="Esqueci minha senha"
+                  onPress={() => {
+                    setPassword('');
+                    setRecoveringPassword(true);
+                  }}
+                />
+              )}
             </>
           ) : (
             <Text style={s.body}>

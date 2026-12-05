@@ -77,7 +77,8 @@ Referências oficiais: [ambiente Expo](https://docs.expo.dev/get-started/set-up-
 
 Execute em pelo menos um iPhone e um Android, registrando aparelho, versão do sistema, build, resultado e captura de qualquer erro.
 
-- Cadastro, confirmação de e-mail, login, saída, recuperação de senha e retomada de cadastro interrompido.
+- Cadastro, confirmação de e-mail, login, saída e retomada de cadastro interrompido.
+- No login, toque em **Esqueci minha senha**, informe o e-mail de uma conta de teste e peça o link. Abra o e-mail, crie outra senha e confira que a nova senha funciona. A demonstração não usa o Firebase e não solicita links reais.
 - Feed, filtros, paginação, busca e atualização após ficar offline. Nenhuma vaga expirada deve ser apresentada como disponível.
 - Salvar/remover vaga, sair e entrar novamente; consultar uma vaga salva fora da primeira página.
 - Abrir o site de uma vaga sem confirmar envio; o tracker não deve inventar uma candidatura. Confirmar envio e verificar um único registro.
