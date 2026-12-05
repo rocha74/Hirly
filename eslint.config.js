@@ -10,6 +10,9 @@ module.exports = defineConfig([
       'android/**',
       'ios/**',
       'dist/**',
+      'dist-native/**',
+      // Generated from the TypeScript match implementation by scripts/build-shared.js.
+      'functions/shared/matchScore.js',
       'reports/**',
       'node_modules/**',
       'functions/node_modules/**',

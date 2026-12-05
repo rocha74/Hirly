@@ -36,6 +36,28 @@
       "android": {
         "buildType": "app-bundle"
       }
+    },
+    "pilot-ios": {
+      "distribution": "store",
+      "environment": "preview",
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "staging"
+      },
+      "ios": {
+        "image": "latest"
+      }
+    },
+    "pilot-android": {
+      "distribution": "internal",
+      "environment": "preview",
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "staging"
+      },
+      "android": {
+        "buildType": "apk"
+      }
     }
   },
   "submit": {
@@ -51,6 +73,9 @@
         "track": "alpha",
         "releaseStatus": "draft"
       },
+      "ios": {}
+    },
+    "pilot-ios": {
       "ios": {}
     }
   }
