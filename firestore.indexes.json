@@ -101,5 +101,9 @@
       ]
     }
   ],
-  "fieldOverrides": []
+  "fieldOverrides": [
+    {"collectionGroup":"emailApplicationAttempts","fieldPath":"key","indexes":[
+      {"order":"ASCENDING","queryScope":"COLLECTION_GROUP"}
+    ]}
+  ]
 }

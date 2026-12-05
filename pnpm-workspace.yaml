@@ -1,0 +1,11 @@
+packages:
+  - functions
+nodeLinker: hoisted
+strictPeerDependencies: false
+allowBuilds:
+  '@firebase/util': true
+  '@sentry/cli': true
+  esbuild: true
+  protobufjs: true
+  re2: false
+  unrs-resolver: true

@@ -1,0 +1,21 @@
+{
+  "responsibleName": "",
+  "supportEmail": "",
+  "privacyEmail": "",
+  "firebaseProjectId": "",
+  "expoAccount": "",
+  "easProjectId": "",
+  "privacyUrl": "",
+  "supportUrl": "",
+  "accountDeletionUrl": "",
+  "manualConfirmation": {
+    "legalReviewed": false,
+    "publicPagesPublished": false,
+    "firebaseDeployedAndSmokeTested": false,
+    "iosDeviceTested": false,
+    "androidDeviceTested": false,
+    "deletionFenceValidated": false,
+    "monitoringAndCostLimitsConfigured": false,
+    "curatedJobsCount": 0
+  }
+}
